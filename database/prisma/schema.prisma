@@ -49,7 +49,9 @@ enum MessageRole {
 model User {
   id                  String    @id @default(uuid())
   email               String    @unique
-  passwordHash        String
+  passwordHash        String?
+  googleId            String?   @unique
+  avatarUrl           String?
   name                String
   preferredLevel      ExplanationLevel @default(INTERMEDIATE)
   preferredLangMode   LanguageMode     @default(ENGLISH)

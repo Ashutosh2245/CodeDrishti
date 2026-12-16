@@ -1,4 +1,17 @@
-FROM node:22-slim AS base
+FROM eclipse-temurin:21-jdk-jammy AS base
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    g++ \
+    gdb \
+    curl \
+    ca-certificates \
+    gnupg \
+  && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+  && apt-get install -y --no-install-recommends nodejs \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY package.json package-lock.json* ./

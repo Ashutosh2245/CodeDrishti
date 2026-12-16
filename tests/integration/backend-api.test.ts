@@ -15,6 +15,10 @@ describe('Backend API Integration', () => {
     const docs = await request(app).get('/api/docs.json');
     expect(docs.status).toBe(200);
     expect(docs.body.openapi).toBe('3.0.3');
+
+    const googleStatus = await request(app).get('/api/auth/google/status');
+    expect(googleStatus.status).toBe(200);
+    expect(typeof googleStatus.body.data.configured).toBe('boolean');
   });
 
   it.skipIf(!hasLiveDb)('supports full signup -> login -> project CRUD -> refresh rotation -> logout flow', async () => {

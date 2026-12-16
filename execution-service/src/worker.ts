@@ -1,4 +1,8 @@
-import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
+dotenv.config({ path: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.env') });
+dotenv.config();
 import { EXECUTION_QUEUE_NAME } from './queues/executionQueue.js';
 import { startExecutionWorker } from './workers/executionWorker.js';
 

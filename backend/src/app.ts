@@ -1,9 +1,9 @@
+import { env } from './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import swaggerUi from 'swagger-ui-express';
-import { env } from './config/env.js';
 import { openApiSpec } from './config/swagger.js';
 import { generalRateLimiter } from './middleware/rateLimit.js';
 import { globalErrorHandler, sendError, sendSuccess } from './utils/errors.js';

@@ -1,9 +1,9 @@
+import { env } from './config/env.js';
 import http from 'node:http';
 import { WebSocketServer } from 'ws';
 import { prisma } from '@codedrishti/database';
 import { closeExecutionQueue } from '@codedrishti/execution-service';
 import { createApp } from './app.js';
-import { env } from './config/env.js';
 import { verifyAccessToken } from './utils/crypto.js';
 
 const app = createApp();

@@ -16,6 +16,7 @@ import { AppError, asyncHandler, sendSuccess } from '../utils/errors.js';
 export const authRouter = Router();
 
 const REFRESH_COOKIE_NAME = 'cm_refresh_token';
+const OAUTH_STATE_COOKIE = 'cm_oauth_state';
 
 const SignupSchema = z.object({
   name: z.string().min(2).max(80).trim(),
@@ -41,7 +42,7 @@ function setRefreshCookie(res: Parameters<typeof authRouter.post>[1] extends (..
   res.cookie(REFRESH_COOKIE_NAME, rawToken, {
     httpOnly: true,
     secure: env.cookieSecure,
-    sameSite: 'lax',
+    sameSite: env.cookieSameSite,
     path: '/api/auth',
     maxAge: env.jwtRefreshExpiresDays * 24 * 60 * 60 * 1000,
   });
@@ -127,7 +128,7 @@ authRouter.post(
   asyncHandler(async (req, res) => {
     const body = LoginSchema.parse(req.body);
     const user = await prisma.user.findUnique({ where: { email: body.email } });
-    if (!user || !(await verifyPassword(user.passwordHash, body.password))) {
+    if (!user || !user.passwordHash || !(await verifyPassword(user.passwordHash, body.password))) {
       await prisma.auditLog.create({
         data: {
           userId: user?.id,
@@ -137,6 +138,13 @@ authRouter.post(
           detailsJson: { email: body.email },
         },
       });
+      if (user && !user.passwordHash) {
+        throw new AppError(
+          401,
+          'OAUTH_ONLY_ACCOUNT',
+          'This account uses Google Sign-In. Please continue with Google or reset your password.'
+        );
+      }
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
     }
 
@@ -202,7 +210,11 @@ authRouter.post(
           detailsJson: { familyId: stored.familyId },
         },
       });
-      res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+      res.clearCookie(REFRESH_COOKIE_NAME, {
+        path: '/api/auth',
+        secure: env.cookieSecure,
+        sameSite: env.cookieSameSite,
+      });
       throw new AppError(401, 'TOKEN_REUSE_DETECTED', 'Session compromised; please log in again');
     }
 
@@ -250,8 +262,153 @@ authRouter.post(
         });
       }
     }
-    res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+    res.clearCookie(REFRESH_COOKIE_NAME, {
+      path: '/api/auth',
+      secure: env.cookieSecure,
+      sameSite: env.cookieSameSite,
+    });
     return sendSuccess(res, { loggedOut: true });
+  })
+);
+
+authRouter.get('/google/status', (_req, res) => {
+  return sendSuccess(res, {
+    configured: Boolean(env.googleClientId && env.googleClientSecret),
+  });
+});
+
+authRouter.get(
+  '/google',
+  authRateLimiter,
+  asyncHandler(async (_req, res) => {
+    if (!env.googleClientId || !env.googleClientSecret) {
+      throw new AppError(
+        503,
+        'GOOGLE_OAUTH_NOT_CONFIGURED',
+        'Google OAuth is not configured. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in .env.'
+      );
+    }
+
+    const state = generateOpaqueToken(24);
+    res.cookie(OAUTH_STATE_COOKIE, sha256(state), {
+      httpOnly: true,
+      secure: env.cookieSecure,
+      sameSite: 'lax',
+      path: '/api/auth/google',
+      maxAge: 10 * 60 * 1000,
+    });
+
+    const params = new URLSearchParams({
+      client_id: env.googleClientId,
+      redirect_uri: env.googleCallbackUrl,
+      response_type: 'code',
+      scope: 'openid email profile',
+      state,
+      access_type: 'online',
+      prompt: 'select_account',
+    });
+
+    return res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+  })
+);
+
+authRouter.get(
+  '/google/callback',
+  authRateLimiter,
+  asyncHandler(async (req, res) => {
+    const code = typeof req.query.code === 'string' ? req.query.code : '';
+    const state = typeof req.query.state === 'string' ? req.query.state : '';
+    const oauthError = typeof req.query.error === 'string' ? req.query.error : '';
+    const stateCookieHash = req.cookies?.[OAUTH_STATE_COOKIE];
+
+    res.clearCookie(OAUTH_STATE_COOKIE, { path: '/api/auth/google' });
+
+    if (oauthError) {
+      return res.redirect(`${env.frontendUrl}/login?error=${encodeURIComponent(oauthError)}`);
+    }
+
+    if (!env.googleClientId || !env.googleClientSecret) {
+      return res.redirect(`${env.frontendUrl}/login?error=google_not_configured`);
+    }
+
+    if (!code || !state || !stateCookieHash || sha256(state) !== stateCookieHash) {
+      return res.redirect(`${env.frontendUrl}/login?error=invalid_oauth_state`);
+    }
+
+    const tokenResp = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code,
+        client_id: env.googleClientId,
+        client_secret: env.googleClientSecret,
+        redirect_uri: env.googleCallbackUrl,
+        grant_type: 'authorization_code',
+      }),
+    });
+
+    const tokenJson = (await tokenResp.json()) as { access_token?: string; error?: string };
+    if (!tokenResp.ok || !tokenJson.access_token) {
+      return res.redirect(`${env.frontendUrl}/login?error=google_token_exchange_failed`);
+    }
+
+    const profileResp = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+      headers: { Authorization: `Bearer ${tokenJson.access_token}` },
+    });
+    const profile = (await profileResp.json()) as {
+      sub?: string;
+      email?: string;
+      email_verified?: boolean;
+      name?: string;
+      picture?: string;
+    };
+
+    if (!profile.sub || !profile.email || !profile.email_verified) {
+      return res.redirect(`${env.frontendUrl}/login?error=google_unverified_email`);
+    }
+
+    const normalizedEmail = profile.email.toLowerCase().trim();
+    let user = await prisma.user.findFirst({
+      where: {
+        OR: [{ googleId: profile.sub }, { email: normalizedEmail }],
+      },
+    });
+
+    if (!user) {
+      user = await prisma.user.create({
+        data: {
+          email: normalizedEmail,
+          name: profile.name?.trim() || normalizedEmail.split('@')[0],
+          googleId: profile.sub,
+          avatarUrl: profile.picture,
+        },
+      });
+    } else if (!user.googleId || (profile.picture && user.avatarUrl !== profile.picture)) {
+      user = await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          googleId: user.googleId ?? profile.sub,
+          avatarUrl: profile.picture ?? user.avatarUrl,
+        },
+      });
+    }
+
+    const { rawRefresh } = await issueSessionTokens(user, undefined, {
+      ip: req.ip,
+      userAgent: req.get('user-agent'),
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        userId: user.id,
+        event: 'AUTH_GOOGLE_LOGIN',
+        ipAddress: req.ip,
+        userAgent: req.get('user-agent'),
+      },
+    });
+
+    setRefreshCookie(res, rawRefresh);
+    return res.redirect(`${env.frontendUrl}/auth/callback`);
   })
 );
 

@@ -8,6 +8,7 @@ import { AppLayout } from './layouts/AppLayout';
 import { LandingPage } from './pages/LandingPage';
 import {
   ForgotPasswordPage,
+  GoogleAuthCallbackPage,
   LoginPage,
   ResetPasswordPage,
   SignupPage,
@@ -57,6 +58,7 @@ export const App: React.FC = () => {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="/auth/callback" element={<GoogleAuthCallbackPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
 
