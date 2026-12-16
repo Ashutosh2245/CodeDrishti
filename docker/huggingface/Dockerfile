@@ -51,7 +51,7 @@ RUN npm run generate --workspace=@codedrishti/database \
 
 COPY docker/huggingface/nginx.conf /etc/nginx/sites-available/default
 COPY docker/huggingface/start.sh /app/start.sh
-RUN chmod +x /app/start.sh
+RUN sed -i 's/\r$//' /app/start.sh && chmod +x /app/start.sh
 
 # Hugging Face Spaces listens on port 7860
 EXPOSE 7860
