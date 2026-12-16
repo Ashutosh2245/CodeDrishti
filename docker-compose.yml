@@ -47,6 +47,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 4000
+      SERVE_FRONTEND: 'false'
       DATABASE_URL: postgresql://codedrishti:codedrishti_dev_password@postgres:5432/codedrishti?schema=public
       REDIS_URL: redis://redis:6379
       USE_EXECUTION_QUEUE: 'true'

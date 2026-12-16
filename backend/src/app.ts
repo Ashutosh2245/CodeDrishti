@@ -1,4 +1,7 @@
 import { env } from './config/env.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -25,8 +28,16 @@ export function createApp() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'", "'unsafe-inline'"],
-          styleSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'https://cdn.jsdelivr.net'],
+          styleSrc: [
+            "'self'",
+            "'unsafe-inline'",
+            'https://cdn.jsdelivr.net',
+            'https://fonts.googleapis.com',
+          ],
+          fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'],
+          workerSrc: ["'self'", 'blob:'],
+          connectSrc: ["'self'", 'ws:', 'wss:', 'https://cdn.jsdelivr.net'],
           imgSrc: ["'self'", 'data:', 'https:'],
         },
       },
@@ -71,6 +82,19 @@ export function createApp() {
   app.use('/api/*', (_req, res) => {
     return sendError(res, 404, 'NOT_FOUND', 'API endpoint not found');
   });
+
+  // Serve built React SPA when deployed as a single Render Web Service
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const frontendDist = path.resolve(__dirname, '../../../frontend/dist');
+  const indexHtml = path.join(frontendDist, 'index.html');
+  if (
+    env.nodeEnv === 'production' &&
+    process.env.SERVE_FRONTEND !== 'false' &&
+    fs.existsSync(indexHtml)
+  ) {
+    app.use(express.static(frontendDist));
+    app.get('*', (_req, res) => res.sendFile(indexHtml));
+  }
 
   app.use(globalErrorHandler);
   return app;

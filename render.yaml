@@ -11,18 +11,25 @@ services:
     ipAllowList: []
 
   - type: web
-    name: codedrishti-backend
+    name: codedrishti
     runtime: docker
     dockerfilePath: ./docker/backend/Dockerfile
     dockerContext: .
     plan: free
     healthCheckPath: /api/health
-    preDeployCommand: npx prisma migrate deploy --schema=database/prisma/schema.prisma
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 4000
+      - key: EXECUTION_MODE
+        value: local-restricted
+      - key: USE_EXECUTION_QUEUE
+        value: false
+      - key: SERVE_FRONTEND
+        value: true
+      - key: COOKIE_SECURE
+        value: true
+      - key: COOKIE_SAME_SITE
+        value: lax
       - key: DATABASE_URL
         fromDatabase:
           name: codedrishti-db
@@ -32,14 +39,6 @@ services:
           type: keyvalue
           name: codedrishti-redis
           property: connectionString
-      - key: EXECUTION_MODE
-        value: local-restricted
-      - key: USE_EXECUTION_QUEUE
-        value: false
-      - key: COOKIE_SECURE
-        value: true
-      - key: COOKIE_SAME_SITE
-        value: none
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
@@ -47,7 +46,7 @@ services:
       - key: ENCRYPTION_KEY
         value: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       - key: FRONTEND_URL
-        value: https://codedrishti-frontend.onrender.com
+        value: https://codedrishti.onrender.com
       - key: AI_PROVIDER
         value: openai
       - key: OPENAI_API_KEY
@@ -59,17 +58,4 @@ services:
       - key: GOOGLE_CLIENT_SECRET
         value: ""
       - key: GOOGLE_CALLBACK_URL
-        value: https://codedrishti-backend.onrender.com/api/auth/google/callback
-
-  - type: web
-    name: codedrishti-frontend
-    runtime: static
-    buildCommand: npm install --no-audit --no-fund && npm run build --workspace=@codedrishti/shared && npm run build --workspace=@codedrishti/frontend
-    staticPublishPath: frontend/dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://codedrishti-backend.onrender.com/api
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+        value: https://codedrishti.onrender.com/api/auth/google/callback
