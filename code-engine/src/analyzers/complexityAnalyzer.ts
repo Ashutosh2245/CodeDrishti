@@ -1,4 +1,4 @@
-import type { ASTSummary, ComplexityReport } from '@codemind/shared';
+import type { ASTSummary, ComplexityReport } from '@codedrishti/shared';
 
 export interface DeterministicComplexityAnalysis {
   timeBest: string;

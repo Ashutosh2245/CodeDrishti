@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FolderPlus, Search, Trash2, Code2 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { SupportedLanguage } from '@codemind/shared';
+import type { SupportedLanguage } from '@codedrishti/shared';
 import { apiRequest, ApiClientError } from '../services/api';
 import { Button } from '../components/ui/Button';
 import { Card, CardContent } from '../components/ui/Card';

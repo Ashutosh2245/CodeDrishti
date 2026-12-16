@@ -1,5 +1,5 @@
-import type { SupportedLanguage } from '@codemind/shared';
-import type { SupportedLang } from '@codemind/database';
+import type { SupportedLanguage } from '@codedrishti/shared';
+import type { SupportedLang } from '@codedrishti/database';
 
 export function toPrismaLang(lang: SupportedLanguage): SupportedLang {
   switch (lang) {

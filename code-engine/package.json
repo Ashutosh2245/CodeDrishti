@@ -1,5 +1,5 @@
 {
-  "name": "@codemind/code-engine",
+  "name": "@codedrishti/code-engine",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@codemind/shared": "*",
+    "@codedrishti/shared": "*",
     "tree-sitter-wasms": "^0.1.13",
     "web-tree-sitter": "0.22.6"
   },

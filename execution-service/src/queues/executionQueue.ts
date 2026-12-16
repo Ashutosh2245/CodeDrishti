@@ -1,10 +1,10 @@
 import { Queue, QueueEvents } from 'bullmq';
 import { Redis } from 'ioredis';
-import type { ExecutionResult, ExecutionTrace, SupportedLanguage } from '@codemind/shared';
+import type { ExecutionResult, ExecutionTrace, SupportedLanguage } from '@codedrishti/shared';
 import { executeCodeInSandbox } from '../sandbox/executionRunner.js';
 import { runDryRunTrace } from '../tracers/dryRunRunner.js';
 
-export const EXECUTION_QUEUE_NAME = 'codemind-execution';
+export const EXECUTION_QUEUE_NAME = 'codedrishti-execution';
 
 export interface ExecutionJobPayload {
   kind: 'execute' | 'dry-run';

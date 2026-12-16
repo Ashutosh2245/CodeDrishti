@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { ExecutionTrace, RecursionNode, TraceStep, VariableDelta } from '@codemind/shared';
+import type { ExecutionTrace, RecursionNode, TraceStep, VariableDelta } from '@codedrishti/shared';
 import { getSandboxConfig, resolveLocalBinary } from '../sandbox/executionRunner.js';
 import { runSpawnedCommand } from '../sandbox/processRunner.js';
 
@@ -182,7 +182,7 @@ public class JavaJdiTracer {
         outReader.join(1000);
         errReader.join(1000);
 
-        System.out.println("__CODEMIND_TRACE_START__");
+        System.out.println("__CODEDRISHTI_TRACE_START__");
         System.out.println("{"
             + "\\"steps\\":[" + String.join(",", stepsJson) + "],"
             + "\\"truncated\\":" + truncated + ","
@@ -190,13 +190,13 @@ public class JavaJdiTracer {
             + "\\"stderr\\":\\"" + esc(targetErr.toString()) + "\\","
             + "\\"exitCode\\":" + exitCode
             + "}");
-        System.out.println("__CODEMIND_TRACE_END__");
+        System.out.println("__CODEDRISHTI_TRACE_END__");
     }
 }
 `;
 
 async function ensureCompiledJdiBridge(timeoutMs: number, maxOutputBytes: number): Promise<string> {
-  const bridgeDir = path.join(os.tmpdir(), 'codemind-jdi-bridge-v1');
+  const bridgeDir = path.join(os.tmpdir(), 'codedrishti-jdi-bridge-v1');
   const bridgeClass = path.join(bridgeDir, 'JavaJdiTracer.class');
   const bridgeJava = path.join(bridgeDir, 'JavaJdiTracer.java');
 
@@ -227,7 +227,7 @@ export async function traceJavaExecution(
   maxSteps = 500
 ): Promise<ExecutionTrace> {
   const config = getSandboxConfig();
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codemind-javatrace-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedrishti-javatrace-'));
   const mainFile = path.join(tempDir, 'Main.java');
   const bridgeFile = path.join(tempDir, 'JavaJdiTracer.java');
 
@@ -314,7 +314,7 @@ function parseJavaTraceOutput(
   maxSteps: number,
   sandboxMode: 'docker' | 'local-restricted'
 ): ExecutionTrace {
-  const match = run.stdout.match(/__CODEMIND_TRACE_START__\s*([\s\S]*?)\s*__CODEMIND_TRACE_END__/);
+  const match = run.stdout.match(/__CODEDRISHTI_TRACE_START__\s*([\s\S]*?)\s*__CODEDRISHTI_TRACE_END__/);
   if (!match) {
     return {
       language: 'java',

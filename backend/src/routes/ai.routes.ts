@@ -1,22 +1,22 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '@codemind/database';
+import { prisma } from '@codedrishti/database';
 import {
   AnalyzeRequestSchema,
   ChatMessageRequestSchema,
   ExplanationLevelSchema,
   LanguageModeSchema,
   SupportedLanguageSchema,
-} from '@codemind/shared';
-import { analyzeDeterministicComplexity, parseAndAnalyzeAST } from '@codemind/code-engine';
+} from '@codedrishti/shared';
+import { analyzeDeterministicComplexity, parseAndAnalyzeAST } from '@codedrishti/code-engine';
 import {
   executeMultiAgentPipeline,
   generateInterviewQuestions,
   getLLMProvider,
   runDSALearningBreakdown,
   streamTutorReply,
-} from '@codemind/ai-engine';
-import { executeCodeInSandbox } from '@codemind/execution-service';
+} from '@codedrishti/ai-engine';
+import { executeCodeInSandbox } from '@codedrishti/execution-service';
 import { requireAuth } from '../middleware/auth.js';
 import { aiRateLimiter } from '../middleware/rateLimit.js';
 import { AppError, asyncHandler, sendSuccess } from '../utils/errors.js';

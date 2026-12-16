@@ -1,8 +1,8 @@
 {
-  "name": "codemind-ai",
+  "name": "codedrishti",
   "version": "1.0.0",
   "private": true,
-  "description": "CodeMind AI — The Intelligent AI Coding Tutor, Analyzer & Optimizer",
+  "description": "CodeDrishti — The Intelligent AI Coding Tutor, Analyzer & Optimizer",
   "workspaces": [
     "shared",
     "database",
@@ -13,18 +13,18 @@
     "frontend"
   ],
   "scripts": {
-    "dev:backend": "npm run dev --workspace=@codemind/backend",
-    "dev:frontend": "npm run dev --workspace=@codemind/frontend",
-    "dev:worker": "npm run dev --workspace=@codemind/execution-service",
-    "build": "npm run build --workspace=@codemind/shared && npm run build --workspace=@codemind/database && npm run build --workspace=@codemind/code-engine && npm run build --workspace=@codemind/ai-engine && npm run build --workspace=@codemind/execution-service && npm run build --workspace=@codemind/backend && npm run build --workspace=@codemind/frontend",
-    "typecheck": "npm run typecheck --workspace=@codemind/shared && npm run typecheck --workspace=@codemind/code-engine && npm run typecheck --workspace=@codemind/ai-engine && npm run typecheck --workspace=@codemind/execution-service && npm run typecheck --workspace=@codemind/backend && npm run typecheck --workspace=@codemind/frontend",
+    "dev:backend": "npm run dev --workspace=@codedrishti/backend",
+    "dev:frontend": "npm run dev --workspace=@codedrishti/frontend",
+    "dev:worker": "npm run dev --workspace=@codedrishti/execution-service",
+    "build": "npm run build --workspace=@codedrishti/shared && npm run build --workspace=@codedrishti/database && npm run build --workspace=@codedrishti/code-engine && npm run build --workspace=@codedrishti/ai-engine && npm run build --workspace=@codedrishti/execution-service && npm run build --workspace=@codedrishti/backend && npm run build --workspace=@codedrishti/frontend",
+    "typecheck": "npm run typecheck --workspace=@codedrishti/shared && npm run typecheck --workspace=@codedrishti/code-engine && npm run typecheck --workspace=@codedrishti/ai-engine && npm run typecheck --workspace=@codedrishti/execution-service && npm run typecheck --workspace=@codedrishti/backend && npm run typecheck --workspace=@codedrishti/frontend",
     "lint": "eslint .",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:security": "vitest run tests/security",
-    "db:generate": "npm run generate --workspace=@codemind/database",
-    "db:migrate": "npm run migrate --workspace=@codemind/database"
+    "db:generate": "npm run generate --workspace=@codedrishti/database",
+    "db:migrate": "npm run migrate --workspace=@codedrishti/database"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

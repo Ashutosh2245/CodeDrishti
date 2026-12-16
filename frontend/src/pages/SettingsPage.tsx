@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Github, Shield, UserCheck, HelpCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import type { ExplanationLevel, LanguageMode } from '@codemind/shared';
+import type { ExplanationLevel, LanguageMode } from '@codedrishti/shared';
 import { apiRequest, ApiClientError } from '../services/api';
 import { useAuthStore, type AuthUser } from '../store/authStore';
 import { useWorkspaceStore } from '../store/workspaceStore';
@@ -151,7 +151,7 @@ export const SettingsPage: React.FC = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <p className="text-zinc-400">
-              Authorize read-only access to inspect repository source files with Tree-sitter AST and AI bug detection. CodeMind AI never auto-executes imported repository code.
+              Authorize read-only access to inspect repository source files with Tree-sitter AST and AI bug detection. CodeDrishti never auto-executes imported repository code.
             </p>
             <div className="flex items-center gap-2">
               <Badge tone={ghStatus?.connected ? 'green' : 'default'}>

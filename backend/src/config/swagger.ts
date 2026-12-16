@@ -1,7 +1,7 @@
 export const openApiSpec = {
   openapi: '3.0.3',
   info: {
-    title: 'CodeMind AI API',
+    title: 'CodeDrishti API',
     version: '1.0.0',
     description:
       'Intelligent AI Coding Tutor, AST Analyzer, Sandbox Executor, Dry-Run Tracer & Optimizer REST API.',

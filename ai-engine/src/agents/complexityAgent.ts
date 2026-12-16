@@ -1,5 +1,5 @@
-import type { ASTSummary, ComplexityReport, SupportedLanguage } from '@codemind/shared';
-import type { DeterministicComplexityAnalysis } from '@codemind/code-engine';
+import type { ASTSummary, ComplexityReport, SupportedLanguage } from '@codedrishti/shared';
+import type { DeterministicComplexityAnalysis } from '@codedrishti/code-engine';
 import type { LLMProvider } from '../providers/llmProvider.js';
 import { numberSourceLines, SYSTEM_PROMPTS } from '../prompts/systemPrompts.js';
 import { ComplexityLLMExplanationSchema } from '../schemas/agentSchemas.js';

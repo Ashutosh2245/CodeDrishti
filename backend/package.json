@@ -1,5 +1,5 @@
 {
-  "name": "@codemind/backend",
+  "name": "@codedrishti/backend",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,11 +10,11 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@codemind/ai-engine": "*",
-    "@codemind/code-engine": "*",
-    "@codemind/database": "*",
-    "@codemind/execution-service": "*",
-    "@codemind/shared": "*",
+    "@codedrishti/ai-engine": "*",
+    "@codedrishti/code-engine": "*",
+    "@codedrishti/database": "*",
+    "@codedrishti/execution-service": "*",
+    "@codedrishti/shared": "*",
     "argon2": "^0.41.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",

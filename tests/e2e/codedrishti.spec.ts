@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // E2E smoke & critical journey spec (requires running frontend + backend + PostgreSQL)
-test.describe('CodeMind AI End-to-End Flow', () => {
+test.describe('CodeDrishti End-to-End Flow', () => {
   test('landing page loads and navigates to signup/workspace', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByText('Understand Every Line.')).toBeVisible();
@@ -9,7 +9,7 @@ test.describe('CodeMind AI End-to-End Flow', () => {
   });
 
   test('authenticated user can sign up, run code, and inspect output', async ({ page }) => {
-    const email = `e2e-${Date.now()}@codemind.ai`;
+    const email = `e2e-${Date.now()}@codedrishti.ai`;
     await page.goto('/signup');
     await page.getByPlaceholder('Aarav Sharma').fill('E2E Student');
     await page.getByPlaceholder('aarav@example.com').fill(email);

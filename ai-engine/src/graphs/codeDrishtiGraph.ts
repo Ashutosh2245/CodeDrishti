@@ -14,8 +14,8 @@ import type {
   MultiAgentAnalysisResult,
   OptimizationReport,
   SupportedLanguage,
-} from '@codemind/shared';
-import type { DeterministicComplexityAnalysis } from '@codemind/code-engine';
+} from '@codedrishti/shared';
+import type { DeterministicComplexityAnalysis } from '@codedrishti/code-engine';
 import type { LLMProvider } from '../providers/llmProvider.js';
 import { runUnderstandingAgent, type UnderstandingOutput } from '../agents/understandingAgent.js';
 import { runExplanationAgent } from '../agents/explanationAgent.js';
@@ -26,7 +26,7 @@ import { runValidationAgent } from '../agents/validationAgent.js';
 
 const MAX_RETRIES = 2;
 
-export const CodeMindStateAnnotation = Annotation.Root({
+export const CodeDrishtiStateAnnotation = Annotation.Root({
   language: Annotation<SupportedLanguage>(),
   code: Annotation<string>(),
   stdin: Annotation<string>(),
@@ -56,7 +56,7 @@ export const CodeMindStateAnnotation = Annotation.Root({
   }),
 });
 
-export type CodeMindGraphState = typeof CodeMindStateAnnotation.State;
+export type CodeDrishtiGraphState = typeof CodeDrishtiStateAnnotation.State;
 
 async function withRetries<T>(
   agentName: string,
@@ -99,11 +99,11 @@ async function withRetries<T>(
   };
 }
 
-export function buildCodeMindGraph(deps: {
+export function buildCodeDrishtiGraph(deps: {
   provider: LLMProvider;
   executeInSandbox?: SandboxExecuteFn;
 }) {
-  const graph = new StateGraph(CodeMindStateAnnotation)
+  const graph = new StateGraph(CodeDrishtiStateAnnotation)
     .addNode('orchestrator', async (state) => {
       // Normalize requested tasks; never run expensive agents unless requested
       const tasks = new Set<AgentTask>(state.requestedTasks);
@@ -144,7 +144,7 @@ export function buildCodeMindGraph(deps: {
     })
     .addNode('specialists', async (state) => {
       const tasks = new Set(state.requestedTasks);
-      const parallelJobs: Array<Promise<Partial<CodeMindGraphState>>> = [];
+      const parallelJobs: Array<Promise<Partial<CodeDrishtiGraphState>>> = [];
 
       if (tasks.has('explain')) {
         parallelJobs.push(
@@ -220,7 +220,7 @@ export function buildCodeMindGraph(deps: {
       }
 
       const settled = await Promise.all(parallelJobs);
-      const merged: Partial<CodeMindGraphState> = {
+      const merged: Partial<CodeDrishtiGraphState> = {
         agentMetrics: [],
       };
       for (const item of settled) {
@@ -290,7 +290,7 @@ export async function executeMultiAgentPipeline(params: {
   executeInSandbox?: SandboxExecuteFn;
 }): Promise<MultiAgentAnalysisResult> {
   const start = Date.now();
-  const compiled = buildCodeMindGraph({
+  const compiled = buildCodeDrishtiGraph({
     provider: params.provider,
     executeInSandbox: params.executeInSandbox,
   });

@@ -1,18 +1,18 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma, type Prisma } from '@codemind/database';
+import { prisma, type Prisma } from '@codedrishti/database';
 import {
   AnalyzeRequestSchema,
   CodeInputSchema,
   ExplainRequestSchema,
   type ExecutionResult,
   type ExecutionTrace,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import {
   analyzeCodeQuality,
   analyzeDeterministicComplexity,
   parseAndAnalyzeAST,
-} from '@codemind/code-engine';
+} from '@codedrishti/code-engine';
 import {
   executeMultiAgentPipeline,
   getLLMProvider,
@@ -20,8 +20,8 @@ import {
   runDebuggingAgent,
   runExplanationAgent,
   runOptimizerAgent,
-} from '@codemind/ai-engine';
-import { enqueueExecutionJob, executeCodeInSandbox } from '@codemind/execution-service';
+} from '@codedrishti/ai-engine';
+import { enqueueExecutionJob, executeCodeInSandbox } from '@codedrishti/execution-service';
 import { requireAuth } from '../middleware/auth.js';
 import { aiRateLimiter, executionRateLimiter } from '../middleware/rateLimit.js';
 import { sha256 } from '../utils/crypto.js';

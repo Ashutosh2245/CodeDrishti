@@ -40,12 +40,12 @@
 
 | Package | Responsibility | External Dependencies |
 |---|---|---|
-| `@codemind/shared` | Shared TypeScript types, Zod schemas, `ExecutionTrace`, `ASTSummary`, API DTOs | `zod` |
-| `@codemind/code-engine` | Tree-sitter parsers, AST normalizer, static diagnostics, complexity heuristics | `tree-sitter`, language grammars |
-| `@codemind/ai-engine` | LangGraph workflow, specialized agents, provider abstraction, token tracking | `@langchain/langgraph`, `@google/generative-ai`, `openai` |
-| `@codemind/execution-service` | BullMQ consumer, Docker sandbox manager, language runners & trace collectors | `bullmq`, `ioredis`, Docker CLI/API |
-| `@codemind/backend` | Express HTTP/WS server, Prisma client, Auth, RBAC/ownership, Swagger | `express`, `@prisma/client`, `argon2`, `jsonwebtoken` |
-| `@codemind/frontend` | React SPA, Monaco Editor, execution visualizer, Zustand + TanStack Query | `react`, `@monaco-editor/react`, `framer-motion` |
+| `@codedrishti/shared` | Shared TypeScript types, Zod schemas, `ExecutionTrace`, `ASTSummary`, API DTOs | `zod` |
+| `@codedrishti/code-engine` | Tree-sitter parsers, AST normalizer, static diagnostics, complexity heuristics | `tree-sitter`, language grammars |
+| `@codedrishti/ai-engine` | LangGraph workflow, specialized agents, provider abstraction, token tracking | `@langchain/langgraph`, `@google/generative-ai`, `openai` |
+| `@codedrishti/execution-service` | BullMQ consumer, Docker sandbox manager, language runners & trace collectors | `bullmq`, `ioredis`, Docker CLI/API |
+| `@codedrishti/backend` | Express HTTP/WS server, Prisma client, Auth, RBAC/ownership, Swagger | `express`, `@prisma/client`, `argon2`, `jsonwebtoken` |
+| `@codedrishti/frontend` | React SPA, Monaco Editor, execution visualizer, Zustand + TanStack Query | `react`, `@monaco-editor/react`, `framer-motion` |
 
 ## Data Flow: Code Analysis & Dry Run
 

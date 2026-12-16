@@ -9,7 +9,7 @@ import type {
   ASTVariableInfo,
   SourceRange,
   SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import { getLanguageParser } from '../parsers/treeSitterLoader.js';
 
 type SyntaxNode = Parser.SyntaxNode;

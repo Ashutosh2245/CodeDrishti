@@ -3,7 +3,7 @@ import {
   analyzeCodeQuality,
   analyzeDeterministicComplexity,
   parseAndAnalyzeAST,
-} from '@codemind/code-engine';
+} from '@codedrishti/code-engine';
 
 describe('Tree-sitter AST & Static Complexity Engine', () => {
   it('parses Python recursive memoized function and detects functions/loops', async () => {

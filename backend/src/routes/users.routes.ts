@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '@codemind/database';
-import { ExplanationLevelSchema, LanguageModeSchema } from '@codemind/shared';
+import { prisma } from '@codedrishti/database';
+import { ExplanationLevelSchema, LanguageModeSchema } from '@codedrishti/shared';
 import { requireAuth } from '../middleware/auth.js';
 import { AppError, asyncHandler, sendSuccess } from '../utils/errors.js';
 import { fromPrismaLang } from '../utils/langMapper.js';

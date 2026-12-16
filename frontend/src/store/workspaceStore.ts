@@ -13,7 +13,7 @@ import {
   type MultiAgentAnalysisResult,
   type OptimizationReport,
   type SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 
 export interface WorkspaceFile {
   id: string;

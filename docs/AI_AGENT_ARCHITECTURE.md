@@ -32,7 +32,7 @@
 ## Routing & Reliability Controls
 
 1. **Conditional Routing**: Only requested or relevant specialist nodes run (e.g., `explain` skips `optimizer`).
-2. **Typed Shared State (`CodeMindGraphState`)**: Carries `sourceCode`, `language`, `astSummary`, `executionResult`, `executionTrace`, `requestedTasks`, `agentStatuses`, `tokenUsage`, `retryCount`, `errors`, and typed agent outputs.
+2. **Typed Shared State (`CodeDrishtiGraphState`)**: Carries `sourceCode`, `language`, `astSummary`, `executionResult`, `executionTrace`, `requestedTasks`, `agentStatuses`, `tokenUsage`, `retryCount`, `errors`, and typed agent outputs.
 3. **Loop Prevention**: Hard `MAX_RETRIES = 2` per node and deterministic DAG edges prevent infinite cycles.
 4. **Provider Abstraction**: `LLMProvider` interface supports Google Gemini (`@google/generative-ai`) and OpenAI-compatible APIs (`openai`), selected by `AI_PROVIDER` env var.
 5. **Structured JSON + Zod**: Every agent validates LLM responses against strict Zod schemas and repairs or surfaces explicit validation errors rather than passing malformed data.

@@ -65,8 +65,8 @@ const AGENTS = [
 
 const FAQS = [
   {
-    q: 'How is CodeMind AI different from a standard AI code chatbot?',
-    a: 'Standard chatbots guess code behavior from text alone. CodeMind AI parses real Tree-sitter ASTs, executes code inside isolated Docker sandboxes, captures genuine debugger dry-run traces, and compiles/tests optimized code against edge cases before marking it Verified.',
+    q: 'How is CodeDrishti different from a standard AI code chatbot?',
+    a: 'Standard chatbots guess code behavior from text alone. CodeDrishti parses real Tree-sitter ASTs, executes code inside isolated Docker sandboxes, captures genuine debugger dry-run traces, and compiles/tests optimized code against edge cases before marking it Verified.',
   },
   {
     q: 'Which programming languages are supported?',
@@ -102,7 +102,7 @@ export const LandingPage: React.FC = () => {
               <Sparkles className="h-4 w-4 text-white" />
             </span>
             <div>
-              <span className="text-base font-bold tracking-tight text-white">CodeMind AI</span>
+              <span className="text-base font-bold tracking-tight text-white">CodeDrishti</span>
               <span className="ml-2 hidden rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-medium text-indigo-300 sm:inline">
                 v1.0
               </span>
@@ -179,7 +179,7 @@ export const LandingPage: React.FC = () => {
                 <span className="h-3 w-3 rounded-full bg-red-500/70" />
                 <span className="h-3 w-3 rounded-full bg-amber-500/70" />
                 <span className="h-3 w-3 rounded-full bg-emerald-500/70" />
-                <span className="ml-3 font-mono text-xs text-zinc-400">Main.java — CodeMind Workspace Preview</span>
+                <span className="ml-3 font-mono text-xs text-zinc-400">Main.java — CodeDrishti Workspace Preview</span>
               </div>
               <div className="flex items-center gap-2">
                 {PREVIEW_STEPS.map((s, idx) => (
@@ -293,7 +293,7 @@ export const LandingPage: React.FC = () => {
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <Badge tone="blue">Architecture Pipeline</Badge>
-              <h2 className="mt-3 text-3xl font-bold text-white">How CodeMind AI Works</h2>
+              <h2 className="mt-3 text-3xl font-bold text-white">How CodeDrishti Works</h2>
               <div className="mt-8 space-y-5">
                 {[
                   ['01', 'Parse with Tree-sitter', 'Builds exact language-aware ASTs, extracts loops, functions, calls, and syntax error positions.'],
@@ -413,7 +413,7 @@ export const LandingPage: React.FC = () => {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs text-zinc-500 sm:flex-row">
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-indigo-400" />
-            <span>CodeMind AI — Understand Code. Visualize Logic. Optimize Performance.</span>
+            <span>CodeDrishti — Understand Code. Visualize Logic. Optimize Performance.</span>
           </div>
           <div className="flex items-center gap-5">
             <Link to="/login" className="hover:text-zinc-300">Login</Link>

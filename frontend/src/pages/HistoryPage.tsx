@@ -56,7 +56,7 @@ export const HistoryPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `codemind-report-${submissionId.slice(0, 8)}.pdf`;
+    a.download = `codedrishti-report-${submissionId.slice(0, 8)}.pdf`;
     a.click();
     URL.revokeObjectURL(url);
   };

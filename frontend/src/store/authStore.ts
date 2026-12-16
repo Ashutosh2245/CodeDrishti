@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ExplanationLevel, LanguageMode } from '@codemind/shared';
+import type { ExplanationLevel, LanguageMode } from '@codedrishti/shared';
 
 export interface AuthUser {
   id: string;

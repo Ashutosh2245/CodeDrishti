@@ -6,8 +6,8 @@ import {
   getLLMProvider,
   runValidationAgent,
   type LLMProvider,
-} from '@codemind/ai-engine';
-import { analyzeDeterministicComplexity, parseAndAnalyzeAST } from '@codemind/code-engine';
+} from '@codedrishti/ai-engine';
+import { analyzeDeterministicComplexity, parseAndAnalyzeAST } from '@codedrishti/code-engine';
 
 class MockStructuredProvider implements LLMProvider {
   public readonly providerName = 'mock';

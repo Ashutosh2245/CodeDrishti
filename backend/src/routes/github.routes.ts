@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { prisma } from '@codemind/database';
-import { parseAndAnalyzeAST } from '@codemind/code-engine';
-import { executeMultiAgentPipeline, getLLMProvider } from '@codemind/ai-engine';
-import { analyzeDeterministicComplexity } from '@codemind/code-engine';
-import type { SupportedLanguage } from '@codemind/shared';
+import { prisma } from '@codedrishti/database';
+import { parseAndAnalyzeAST } from '@codedrishti/code-engine';
+import { executeMultiAgentPipeline, getLLMProvider } from '@codedrishti/ai-engine';
+import { analyzeDeterministicComplexity } from '@codedrishti/code-engine';
+import type { SupportedLanguage } from '@codedrishti/shared';
 import { env } from '../config/env.js';
 import { requireAuth } from '../middleware/auth.js';
 import { decryptSecret, encryptSecret } from '../utils/crypto.js';
@@ -82,7 +82,7 @@ githubRouter.get(
     }
 
     const userResp = await fetch('https://api.github.com/user', {
-      headers: { Authorization: `Bearer ${tokenData.access_token}`, 'User-Agent': 'CodeMind-AI' },
+      headers: { Authorization: `Bearer ${tokenData.access_token}`, 'User-Agent': 'CodeDrishti' },
     });
     const ghUser = (await userResp.json()) as { login?: string };
 
@@ -111,7 +111,7 @@ githubRouter.get(
     }
     const token = decryptSecret(user.githubTokenEnc);
     const resp = await fetch('https://api.github.com/user/repos?sort=updated&per_page=30', {
-      headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'CodeMind-AI' },
+      headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'CodeDrishti' },
     });
     const repos = await resp.json();
     return sendSuccess(res, { repos });
@@ -151,7 +151,7 @@ githubRouter.post(
         `https://api.github.com/repos/${encodeURIComponent(body.owner)}/${encodeURIComponent(
           body.repo
         )}/contents/${filePath}`,
-        { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'CodeMind-AI', Accept: 'application/vnd.github.raw+json' } }
+        { headers: { Authorization: `Bearer ${token}`, 'User-Agent': 'CodeDrishti', Accept: 'application/vnd.github.raw+json' } }
       );
       const sourceCode = await fileResp.text();
       const ast = await parseAndAnalyzeAST(sourceCode, lang);

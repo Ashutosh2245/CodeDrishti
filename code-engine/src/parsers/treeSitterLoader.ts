@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import type { SupportedLanguage } from '@codemind/shared';
+import type { SupportedLanguage } from '@codedrishti/shared';
 import Parser from 'web-tree-sitter';
 
 const require = createRequire(import.meta.url);

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
-import { STARTER_TEMPLATES, type SupportedLanguage } from '@codemind/shared';
+import { STARTER_TEMPLATES, type SupportedLanguage } from '@codedrishti/shared';
 import { apiRequest, ApiClientError } from '../services/api';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';

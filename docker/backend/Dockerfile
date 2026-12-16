@@ -20,13 +20,13 @@ COPY ai-engine ./ai-engine
 COPY execution-service ./execution-service
 COPY backend ./backend
 
-RUN npm run generate --workspace=@codemind/database \
-  && npm run build --workspace=@codemind/shared \
-  && npm run build --workspace=@codemind/database \
-  && npm run build --workspace=@codemind/code-engine \
-  && npm run build --workspace=@codemind/ai-engine \
-  && npm run build --workspace=@codemind/execution-service \
-  && npm run build --workspace=@codemind/backend
+RUN npm run generate --workspace=@codedrishti/database \
+  && npm run build --workspace=@codedrishti/shared \
+  && npm run build --workspace=@codedrishti/database \
+  && npm run build --workspace=@codedrishti/code-engine \
+  && npm run build --workspace=@codedrishti/ai-engine \
+  && npm run build --workspace=@codedrishti/execution-service \
+  && npm run build --workspace=@codedrishti/backend
 
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD node -e "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

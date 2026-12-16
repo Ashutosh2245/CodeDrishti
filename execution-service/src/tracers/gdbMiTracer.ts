@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import type { ExecutionTrace, TraceStep, VariableDelta } from '@codemind/shared';
+import type { ExecutionTrace, TraceStep, VariableDelta } from '@codedrishti/shared';
 import { getSandboxConfig } from '../sandbox/executionRunner.js';
 import { runSpawnedCommand } from '../sandbox/processRunner.js';
 
@@ -116,9 +116,9 @@ if len(steps) >= MAX_STEPS:
 send("-gdb-exit")
 proc.wait(timeout=2)
 
-print("__CODEMIND_TRACE_START__")
+print("__CODEDRISHTI_TRACE_START__")
 print(json.dumps({"steps": steps, "truncated": truncated}))
-print("__CODEMIND_TRACE_END__")
+print("__CODEDRISHTI_TRACE_END__")
 `;
 
 export async function traceCppExecution(
@@ -127,7 +127,7 @@ export async function traceCppExecution(
   maxSteps = 500
 ): Promise<ExecutionTrace> {
   const config = getSandboxConfig();
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codemind-cpptrace-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedrishti-cpptrace-'));
 
   try {
     await fs.writeFile(path.join(tempDir, 'main.cpp'), code, 'utf8');
@@ -154,7 +154,7 @@ export async function traceCppExecution(
           recursionTree: [],
           tracerBackend: 'gdb-mi',
           limitationNote:
-            'C++ compiler (g++) and GDB are not installed natively on this host; run with EXECUTION_MODE=docker using the codemind-sandbox image for full GDB/MI tracing.',
+            'C++ compiler (g++) and GDB are not installed natively on this host; run with EXECUTION_MODE=docker using the codedrishti-sandbox image for full GDB/MI tracing.',
           executionResult: {
             success: false,
             status: 'INTERNAL_ERROR',
@@ -194,7 +194,7 @@ export async function traceCppExecution(
       maxOutputBytes: 1_048_576,
     });
 
-    const traceMatch = run.stdout.match(/__CODEMIND_TRACE_START__\s*([\s\S]*?)\s*__CODEMIND_TRACE_END__/);
+    const traceMatch = run.stdout.match(/__CODEDRISHTI_TRACE_START__\s*([\s\S]*?)\s*__CODEDRISHTI_TRACE_END__/);
     const outMatch = run.stdout.match(/__PROG_OUT_START__\r?\n([\s\S]*?)__PROG_ERR_START__/);
     const errMatch = run.stdout.match(/__PROG_ERR_START__\r?\n([\s\S]*?)__PROG_EXIT__:(\d+)/);
 

@@ -4,7 +4,7 @@ import type {
   DebugReport,
   ExplanationReport,
   OptimizationReport,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 
 export interface ValidationAuditResult {
   warnings: string[];

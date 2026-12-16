@@ -10,7 +10,7 @@ describe('Backend API Integration', () => {
     const health = await request(app).get('/api/health');
     expect(health.status).toBe(200);
     expect(health.body.success).toBe(true);
-    expect(health.body.data.service).toBe('codemind-backend');
+    expect(health.body.data.service).toBe('codedrishti-backend');
 
     const docs = await request(app).get('/api/docs.json');
     expect(docs.status).toBe(200);
@@ -19,7 +19,7 @@ describe('Backend API Integration', () => {
 
   it.skipIf(!hasLiveDb)('supports full signup -> login -> project CRUD -> refresh rotation -> logout flow', async () => {
     const app = createApp();
-    const email = `test-${Date.now()}@codemind.ai`;
+    const email = `test-${Date.now()}@codedrishti.ai`;
     const password = 'StrongPassword123!';
 
     const signup = await request(app)

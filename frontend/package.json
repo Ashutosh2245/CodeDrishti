@@ -1,5 +1,5 @@
 {
-  "name": "@codemind/frontend",
+  "name": "@codedrishti/frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@codemind/shared": "*",
+    "@codedrishti/shared": "*",
     "@monaco-editor/react": "^4.6.0",
     "@tanstack/react-query": "^5.62.7",
     "clsx": "^2.1.1",

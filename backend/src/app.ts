@@ -49,7 +49,7 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     return sendSuccess(res, {
       status: 'ok',
-      service: 'codemind-backend',
+      service: 'codedrishti-backend',
       timestamp: new Date().toISOString(),
       aiProviderConfigured: Boolean(
         process.env.GEMINI_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim()

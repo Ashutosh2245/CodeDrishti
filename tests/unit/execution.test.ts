@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { executeCodeInSandbox, runDryRunTrace } from '@codemind/execution-service';
+import { executeCodeInSandbox, runDryRunTrace } from '@codedrishti/execution-service';
 
 describe('Real Sandbox Execution & Execution-Based Dry-Run Tracing', () => {
   it('executes Python code with custom stdin and captures real sys.settrace variable deltas', async () => {

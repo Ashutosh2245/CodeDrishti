@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import PDFDocument from 'pdfkit';
-import { prisma } from '@codemind/database';
-import { SupportedLanguageSchema } from '@codemind/shared';
+import { prisma } from '@codedrishti/database';
+import { SupportedLanguageSchema } from '@codedrishti/shared';
 import { requireAuth } from '../middleware/auth.js';
 import { AppError, asyncHandler, sendSuccess } from '../utils/errors.js';
 import { fromPrismaLang, toPrismaLang } from '../utils/langMapper.js';
@@ -131,12 +131,12 @@ historyRouter.get(
     if (!submission) throw new AppError(404, 'HISTORY_NOT_FOUND', 'History record not found');
 
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `attachment; filename="codemind-report-${submission.id.slice(0, 8)}.pdf"`);
+    res.setHeader('Content-Disposition', `attachment; filename="codedrishti-report-${submission.id.slice(0, 8)}.pdf"`);
 
     const doc = new PDFDocument({ margin: 45 });
     doc.pipe(res);
 
-    doc.fontSize(20).text('CodeMind AI — Analysis Report', { underline: true });
+    doc.fontSize(20).text('CodeDrishti — Analysis Report', { underline: true });
     doc.moveDown(0.5);
     doc.fontSize(10).text(`Language: ${fromPrismaLang(submission.language)} | Date: ${submission.createdAt.toISOString()}`);
     doc.moveDown();

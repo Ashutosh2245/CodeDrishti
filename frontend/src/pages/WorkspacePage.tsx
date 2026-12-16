@@ -13,7 +13,7 @@ import type {
   MultiAgentAnalysisResult,
   OptimizationReport,
   SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import { useWorkspaceStore, type WorkspaceFile } from '../store/workspaceStore';
 import { apiRequest, ApiClientError } from '../services/api';
 import { CodeEditorPanel } from '../components/workspace/CodeEditorPanel';
@@ -274,7 +274,7 @@ export const WorkspacePage: React.FC = () => {
         });
         toast.success('Project saved');
       } else {
-        const title = window.prompt('Save as project name:', projectTitle) || 'My CodeMind Project';
+        const title = window.prompt('Save as project name:', projectTitle) || 'My CodeDrishti Project';
         const res = await apiRequest<{
           project: { id: string; title: string; files: WorkspaceFile[] };
         }>('/projects', {

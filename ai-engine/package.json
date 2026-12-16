@@ -1,5 +1,5 @@
 {
-  "name": "@codemind/ai-engine",
+  "name": "@codedrishti/ai-engine",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -15,7 +15,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@codemind/shared": "*",
+    "@codedrishti/shared": "*",
     "@google/generative-ai": "^0.24.1",
     "@langchain/core": "^0.3.36",
     "@langchain/langgraph": "^0.2.46",

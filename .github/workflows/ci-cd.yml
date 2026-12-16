@@ -1,4 +1,4 @@
-name: CodeMind AI CI/CD
+name: CodeDrishti CI/CD
 
 on:
   push:
@@ -50,10 +50,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build Sandbox Docker Image
-        run: docker build -f docker/execution/Dockerfile -t codemind-sandbox:ci .
+        run: docker build -f docker/execution/Dockerfile -t codedrishti-sandbox:ci .
 
       - name: Build Backend Docker Image
-        run: docker build -f docker/backend/Dockerfile -t codemind-backend:ci .
+        run: docker build -f docker/backend/Dockerfile -t codedrishti-backend:ci .
 
       - name: Build Frontend Docker Image
-        run: docker build -f docker/frontend/Dockerfile -t codemind-frontend:ci .
+        run: docker build -f docker/frontend/Dockerfile -t codedrishti-frontend:ci .

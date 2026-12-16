@@ -7,7 +7,7 @@ import type {
   RecursionNode,
   TraceStep,
   VariableDelta,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import { getSandboxConfig } from '../sandbox/executionRunner.js';
 import { runSpawnedCommand } from '../sandbox/processRunner.js';
 
@@ -196,9 +196,9 @@ async function readScopeLocals(callFrame) {
     console.error = origErr;
   }
 
-  process.stdout.write('\\n__CODEMIND_TRACE_START__\\n');
+  process.stdout.write('\\n__CODEDRISHTI_TRACE_START__\\n');
   process.stdout.write(JSON.stringify({ steps, truncated, recursionTree, stdout: stdoutBuf, stderr: stderrBuf, exitCode }));
-  process.stdout.write('\\n__CODEMIND_TRACE_END__\\n');
+  process.stdout.write('\\n__CODEDRISHTI_TRACE_END__\\n');
 })();
 `;
 
@@ -208,7 +208,7 @@ export async function traceJavaScriptExecution(
   maxSteps = 500
 ): Promise<ExecutionTrace> {
   const config = getSandboxConfig();
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codemind-jstrace-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedrishti-jstrace-'));
   const userFile = path.join(tempDir, 'main.js');
   const harnessFile = path.join(tempDir, '_trace_harness.cjs');
 
@@ -262,7 +262,7 @@ export async function traceJavaScriptExecution(
             },
     });
 
-    const match = run.stdout.match(/__CODEMIND_TRACE_START__\s*([\s\S]*?)\s*__CODEMIND_TRACE_END__/);
+    const match = run.stdout.match(/__CODEDRISHTI_TRACE_START__\s*([\s\S]*?)\s*__CODEDRISHTI_TRACE_END__/);
     if (!match) {
       return {
         language: 'javascript',

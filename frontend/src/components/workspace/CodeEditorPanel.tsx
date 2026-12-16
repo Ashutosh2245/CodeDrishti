@@ -16,7 +16,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { SupportedLanguage } from '@codemind/shared';
+import type { SupportedLanguage } from '@codedrishti/shared';
 import { useWorkspaceStore } from '../../store/workspaceStore';
 import { Button } from '../ui/Button';
 
@@ -81,8 +81,8 @@ export const CodeEditorPanel: React.FC<CodeEditorPanelProps> = ({
     });
 
     editor.addAction({
-      id: 'codemind-explain-line',
-      label: 'CodeMind: Explain This Line',
+      id: 'codedrishti-explain-line',
+      label: 'CodeDrishti: Explain This Line',
       contextMenuGroupId: 'navigation',
       run: (ed) => {
         const pos = ed.getPosition();

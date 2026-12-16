@@ -1,4 +1,4 @@
-import type { ASTSummary, CodeQualityScore } from '@codemind/shared';
+import type { ASTSummary, CodeQualityScore } from '@codedrishti/shared';
 
 export function analyzeCodeQuality(code: string, ast: ASTSummary): CodeQualityScore {
   const lines = code.split(/\r?\n/);

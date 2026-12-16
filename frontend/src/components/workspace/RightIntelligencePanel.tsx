@@ -13,7 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { ExplanationLevel, LanguageMode } from '@codemind/shared';
+import type { ExplanationLevel, LanguageMode } from '@codedrishti/shared';
 import { useWorkspaceStore, type RightPanelTab } from '../../store/workspaceStore';
 import { apiRequest, ApiClientError, streamTutorSSE } from '../../services/api';
 import { Badge } from '../ui/Badge';

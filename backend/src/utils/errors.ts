@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
-import { AIProviderNotConfiguredError } from '@codemind/ai-engine';
+import { AIProviderNotConfiguredError } from '@codedrishti/ai-engine';
 
 export class AppError extends Error {
   constructor(

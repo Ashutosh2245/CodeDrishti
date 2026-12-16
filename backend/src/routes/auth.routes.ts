@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
 import { z } from 'zod';
-import { prisma } from '@codemind/database';
+import { prisma } from '@codedrishti/database';
 import { env } from '../config/env.js';
 import { authRateLimiter } from '../middleware/rateLimit.js';
 import {

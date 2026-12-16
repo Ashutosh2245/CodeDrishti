@@ -1,7 +1,7 @@
 # Development Roadmap
 
 1. **Phase 0**: Repository inspection, architecture, documentation, risk audit.
-2. **Phase 1**: Monorepo workspace (`npm workspaces`), `@codemind/shared`, `@codemind/database` (Prisma schema), `.env.example`, lint/tsconfig base.
+2. **Phase 1**: Monorepo workspace (`npm workspaces`), `@codedrishti/shared`, `@codedrishti/database` (Prisma schema), `.env.example`, lint/tsconfig base.
 3. **Phase 2**: Frontend shell (Tailwind, dark IDE theme, Framer Motion, Landing page, responsive Layout, UI primitives).
 4. **Phase 3**: Authentication & user management (Argon2id, JWT + refresh rotation, `/api/auth/*`, `/api/users/*`, Login/Signup/Forgot/Reset UI).
 5. **Phase 4**: Monaco Editor & project/file management (`/api/projects/*`, starter templates, multi-file explorer, auto-save, upload/download).

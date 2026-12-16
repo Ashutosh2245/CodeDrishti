@@ -7,7 +7,7 @@ import type {
   RecursionNode,
   TraceStep,
   VariableDelta,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import { getSandboxConfig } from '../sandbox/executionRunner.js';
 import { runSpawnedCommand } from '../sandbox/processRunner.js';
 
@@ -167,9 +167,9 @@ payload = {
     "stderr": captured_err.getvalue(),
     "exitCode": exit_code
 }
-print("__CODEMIND_TRACE_START__")
+print("__CODEDRISHTI_TRACE_START__")
 print(json.dumps(payload))
-print("__CODEMIND_TRACE_END__")
+print("__CODEDRISHTI_TRACE_END__")
 `;
 
 export async function tracePythonExecution(
@@ -178,7 +178,7 @@ export async function tracePythonExecution(
   maxSteps = 500
 ): Promise<ExecutionTrace> {
   const config = getSandboxConfig();
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codemind-pytrace-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedrishti-pytrace-'));
   const userFile = path.join(tempDir, 'main.py');
   const tracerFile = path.join(tempDir, '_tracer.py');
 
@@ -232,7 +232,7 @@ export async function tracePythonExecution(
             },
     });
 
-    const match = run.stdout.match(/__CODEMIND_TRACE_START__\s*([\s\S]*?)\s*__CODEMIND_TRACE_END__/);
+    const match = run.stdout.match(/__CODEDRISHTI_TRACE_START__\s*([\s\S]*?)\s*__CODEDRISHTI_TRACE_END__/);
     if (!match) {
       return {
         language: 'python',

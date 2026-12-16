@@ -16,7 +16,7 @@ COPY tsconfig.base.json ./
 COPY shared ./shared
 COPY frontend ./frontend
 
-RUN npm run build --workspace=@codemind/shared && npm run build --workspace=@codemind/frontend
+RUN npm run build --workspace=@codedrishti/shared && npm run build --workspace=@codedrishti/frontend
 
 FROM nginx:1.27-alpine
 COPY docker/frontend/nginx.conf /etc/nginx/conf.d/default.conf

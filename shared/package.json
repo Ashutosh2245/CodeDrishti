@@ -1,5 +1,5 @@
 {
-  "name": "@codemind/shared",
+  "name": "@codedrishti/shared",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",

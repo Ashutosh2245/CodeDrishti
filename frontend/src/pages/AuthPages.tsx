@@ -17,7 +17,7 @@ const AuthShell: React.FC<{ title: string; subtitle: string; children: React.Rea
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600">
           <Sparkles className="h-4 w-4 text-white" />
         </span>
-        CodeMind AI
+        CodeDrishti
       </Link>
       <h1 className="text-2xl font-bold text-white">{title}</h1>
       <p className="mt-1 text-sm text-zinc-400">{subtitle}</p>
@@ -52,7 +52,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <AuthShell title="Sign in to CodeMind AI" subtitle="Resume your projects, traces, and AI tutor sessions.">
+    <AuthShell title="Sign in to CodeDrishti" subtitle="Resume your projects, traces, and AI tutor sessions.">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-xs font-medium text-zinc-300">Email</label>
@@ -61,7 +61,7 @@ export const LoginPage: React.FC = () => {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="dev@codemind.ai"
+            placeholder="dev@codedrishti.ai"
             className="mt-1.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
           />
         </div>
@@ -111,7 +111,7 @@ export const SignupPage: React.FC = () => {
         body: JSON.stringify({ name, email, password }),
       });
       setSession(data.user, data.accessToken);
-      toast.success('Account created! Welcome to CodeMind AI.');
+      toast.success('Account created! Welcome to CodeDrishti.');
       navigate('/workspace');
     } catch (err) {
       toast.error(err instanceof ApiClientError ? err.message : 'Signup failed');

@@ -1,4 +1,4 @@
-import type { ExecutionTrace, SupportedLanguage } from '@codemind/shared';
+import type { ExecutionTrace, SupportedLanguage } from '@codedrishti/shared';
 import { tracePythonExecution } from './pythonTracer.js';
 import { traceJavaScriptExecution } from './nodeInspectorTracer.js';
 import { traceJavaExecution } from './javaJdiTracer.js';

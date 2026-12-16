@@ -49,7 +49,7 @@ export const AppLayout: React.FC = () => {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-sm shadow-indigo-500/30">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="text-sm font-bold text-white">CodeMind AI</span>
+            <span className="text-sm font-bold text-white">CodeDrishti</span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">

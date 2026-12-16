@@ -1,10 +1,10 @@
-# CodeMind AI — Engineering & Agent Collaboration Guide
+# CodeDrishti — Engineering & Agent Collaboration Guide
 
 > "Don't Just Write Code. Understand Every Line."
 
 ## 1. Mission & Architecture Boundaries
 
-CodeMind AI is a modular TypeScript monorepo consisting of independent packages with strict boundaries:
+CodeDrishti is a modular TypeScript monorepo consisting of independent packages with strict boundaries:
 
 - `frontend/`: React + Vite + TypeScript + Tailwind CSS + shadcn/ui + Monaco Editor + Framer Motion + Zustand + TanStack Query. Never communicates directly with PostgreSQL, Redis, or Docker. All data flows through authenticated REST/WebSocket APIs in `backend/`.
 - `backend/`: Express.js + TypeScript REST API, WebSocket gateway, JWT auth with refresh token rotation, rate limiting, Zod validation, Swagger/OpenAPI docs, Prisma data access, and BullMQ job orchestration.

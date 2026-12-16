@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import type { ExecutionResult, SupportedLanguage } from '@codemind/shared';
+import type { ExecutionResult, SupportedLanguage } from '@codedrishti/shared';
 import { runSpawnedCommand } from './processRunner.js';
 
 export interface SandboxConfig {
@@ -18,7 +18,7 @@ export function getSandboxConfig(): SandboxConfig {
     process.env.EXECUTION_MODE === 'local-restricted' ? 'local-restricted' : 'docker';
   return {
     mode,
-    dockerImage: process.env.EXECUTION_DOCKER_IMAGE || 'codemind-sandbox:latest',
+    dockerImage: process.env.EXECUTION_DOCKER_IMAGE || 'codedrishti-sandbox:latest',
     timeoutMs: Math.min(15_000, Math.max(1000, Number(process.env.EXECUTION_TIMEOUT_MS) || 5000)),
     memoryLimitMb: Math.min(512, Math.max(64, Number(process.env.EXECUTION_MEMORY_LIMIT_MB) || 256)),
     maxOutputBytes: Math.min(262_144, Number(process.env.EXECUTION_MAX_OUTPUT_BYTES) || 65_536),
@@ -311,7 +311,7 @@ export async function executeCodeInSandbox(
   overrideConfig?: Partial<SandboxConfig>
 ): Promise<ExecutionResult> {
   const config = { ...getSandboxConfig(), ...overrideConfig };
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codemind-exec-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'codedrishti-exec-'));
   const sourceFile = getSourceFilename(language);
 
   try {

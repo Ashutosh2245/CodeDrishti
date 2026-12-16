@@ -1,4 +1,4 @@
-import type { ASTSummary, SupportedLanguage } from '@codemind/shared';
+import type { ASTSummary, SupportedLanguage } from '@codedrishti/shared';
 import type { LLMProvider } from '../providers/llmProvider.js';
 import { numberSourceLines, SYSTEM_PROMPTS } from '../prompts/systemPrompts.js';
 import { UnderstandingOutputSchema } from '../schemas/agentSchemas.js';

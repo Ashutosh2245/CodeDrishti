@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { WebSocketServer } from 'ws';
-import { prisma } from '@codemind/database';
-import { closeExecutionQueue } from '@codemind/execution-service';
+import { prisma } from '@codedrishti/database';
+import { closeExecutionQueue } from '@codedrishti/execution-service';
 import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { verifyAccessToken } from './utils/crypto.js';
@@ -40,12 +40,12 @@ wss.on('connection', (ws, req) => {
 });
 
 server.listen(env.port, () => {
-  console.log(`[codemind-backend] Listening on http://localhost:${env.port}`);
-  console.log(`[codemind-backend] OpenAPI docs at http://localhost:${env.port}/api/docs`);
+  console.log(`[codedrishti-backend] Listening on http://localhost:${env.port}`);
+  console.log(`[codedrishti-backend] OpenAPI docs at http://localhost:${env.port}/api/docs`);
 });
 
 const shutdown = async () => {
-  console.log('[codemind-backend] Shutting down gracefully...');
+  console.log('[codedrishti-backend] Shutting down gracefully...');
   wss.close();
   server.close();
   await closeExecutionQueue();

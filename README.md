@@ -1,9 +1,9 @@
-# CodeMind AI
+# CodeDrishti
 
 > **"Don't Just Write Code. Understand Every Line."**  
 > *"Understand Code. Visualize Logic. Optimize Performance."*
 
-CodeMind AI is a production-grade Agentic AI developer intelligence and programming education platform. It combines **Tree-sitter AST parsing**, **isolated Docker code compilation & execution**, **real debugger-backed execution tracing (dry run)**, **hybrid static + AI complexity analysis**, **equivalence-verified code optimization**, and a **LangGraph.js multi-agent coding tutor**.
+CodeDrishti is a production-grade Agentic AI developer intelligence and programming education platform. It combines **Tree-sitter AST parsing**, **isolated Docker code compilation & execution**, **real debugger-backed execution tracing (dry run)**, **hybrid static + AI complexity analysis**, **equivalence-verified code optimization**, and a **LangGraph.js multi-agent coding tutor**.
 
 ---
 

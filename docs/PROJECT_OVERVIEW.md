@@ -1,11 +1,11 @@
-# CodeMind AI — Project Overview
+# CodeDrishti — Project Overview
 
 **Tagline:** *"Don't Just Write Code. Understand Every Line."*  
 **Alternative:** *"Understand Code. Visualize Logic. Optimize Performance."*
 
 ## Product Vision
 
-CodeMind AI is an Agentic AI developer intelligence and programming education platform. Unlike basic code-explanation chatbots, CodeMind AI combines:
+CodeDrishti is an Agentic AI developer intelligence and programming education platform. Unlike basic code-explanation chatbots, CodeDrishti combines:
 
 1. **Deterministic AST & Static Analysis (`Tree-sitter`)** across Java, Python, C++, and JavaScript.
 2. **Isolated Docker Code Compilation & Execution** for Java 21, Python 3, GCC C++, and Node.js.

@@ -5,7 +5,7 @@ import {
   type ExecutionResult,
   type ExecutionTrace,
   type SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import type { LLMProvider } from '../providers/llmProvider.js';
 import { numberSourceLines, SYSTEM_PROMPTS } from '../prompts/systemPrompts.js';
 

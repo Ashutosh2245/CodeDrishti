@@ -3,7 +3,7 @@ import type {
   ExplanationLevel,
   LanguageMode,
   SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import type { ChatTurn, LLMProvider } from '../providers/llmProvider.js';
 import {
   buildLanguageModeInstruction,
@@ -109,7 +109,7 @@ export async function runDSALearningBreakdown(params: {
   level: ExplanationLevel;
   languageMode: LanguageMode;
 }): Promise<{ result: DSALearningResponse; tokensUsed: number }> {
-  const systemPrompt = `You are a DSA & Coding Interview Mentor in CodeMind AI.
+  const systemPrompt = `You are a DSA & Coding Interview Mentor in CodeDrishti.
 ${buildLevelInstruction(params.level)}
 ${buildLanguageModeInstruction(params.languageMode)}
 Return strict JSON matching DSALearningResponseSchema with bruteForceApproach, optimizedApproach, dataStructures, algorithmSteps, dryRunWalkthrough, edgeCases, and interviewFollowUps.`;

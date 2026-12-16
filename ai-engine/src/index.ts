@@ -7,5 +7,5 @@ export * from './agents/complexityAgent.js';
 export * from './agents/optimizerAgent.js';
 export * from './agents/debuggingAgent.js';
 export * from './agents/validationAgent.js';
-export * from './graphs/codeMindGraph.js';
+export * from './graphs/codeDrishtiGraph.js';
 export * from './orchestrator/tutorService.js';

@@ -5,7 +5,7 @@ import {
   type ExplanationReport,
   type LanguageMode,
   type SupportedLanguage,
-} from '@codemind/shared';
+} from '@codedrishti/shared';
 import type { LLMProvider } from '../providers/llmProvider.js';
 import {
   buildLanguageModeInstruction,
