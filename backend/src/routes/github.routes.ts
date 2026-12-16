@@ -94,7 +94,8 @@ githubRouter.get(
       },
     });
 
-    return res.redirect(`${env.frontendUrl}/settings?github=connected`);
+    const primaryFrontend = env.frontendUrl.split(',')[0].trim();
+    return res.redirect(`${primaryFrontend}/settings?github=connected`);
   })
 );
 

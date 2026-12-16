@@ -323,16 +323,17 @@ authRouter.get(
 
     res.clearCookie(OAUTH_STATE_COOKIE, { path: '/api/auth/google' });
 
+    const primaryFrontend = env.frontendUrl.split(',')[0].trim();
     if (oauthError) {
-      return res.redirect(`${env.frontendUrl}/login?error=${encodeURIComponent(oauthError)}`);
+      return res.redirect(`${primaryFrontend}/login?error=${encodeURIComponent(oauthError)}`);
     }
 
     if (!env.googleClientId || !env.googleClientSecret) {
-      return res.redirect(`${env.frontendUrl}/login?error=google_not_configured`);
+      return res.redirect(`${primaryFrontend}/login?error=google_not_configured`);
     }
 
     if (!code || !state || !stateCookieHash || sha256(state) !== stateCookieHash) {
-      return res.redirect(`${env.frontendUrl}/login?error=invalid_oauth_state`);
+      return res.redirect(`${primaryFrontend}/login?error=invalid_oauth_state`);
     }
 
     const tokenResp = await fetch('https://oauth2.googleapis.com/token', {
@@ -349,7 +350,7 @@ authRouter.get(
 
     const tokenJson = (await tokenResp.json()) as { access_token?: string; error?: string };
     if (!tokenResp.ok || !tokenJson.access_token) {
-      return res.redirect(`${env.frontendUrl}/login?error=google_token_exchange_failed`);
+      return res.redirect(`${primaryFrontend}/login?error=google_token_exchange_failed`);
     }
 
     const profileResp = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
@@ -364,7 +365,7 @@ authRouter.get(
     };
 
     if (!profile.sub || !profile.email || !profile.email_verified) {
-      return res.redirect(`${env.frontendUrl}/login?error=google_unverified_email`);
+      return res.redirect(`${primaryFrontend}/login?error=google_unverified_email`);
     }
 
     const normalizedEmail = profile.email.toLowerCase().trim();
@@ -408,7 +409,7 @@ authRouter.get(
     });
 
     setRefreshCookie(res, rawRefresh);
-    return res.redirect(`${env.frontendUrl}/auth/callback`);
+    return res.redirect(`${primaryFrontend}/auth/callback`);
   })
 );
 
