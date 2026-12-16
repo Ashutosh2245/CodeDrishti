@@ -46,7 +46,7 @@ services:
       - key: ENCRYPTION_KEY
         value: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       - key: FRONTEND_URL
-        value: https://codedrishti.onrender.com,https://ashutoshk0404-codedrishti.hf.space
+        value: https://codedrishti.onrender.com,https://ashutoshk0404-codedrishti.static.hf.space
       - key: AI_PROVIDER
         value: openai
       - key: OPENAI_API_KEY
