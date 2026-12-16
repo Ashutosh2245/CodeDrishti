@@ -1,0 +1,59 @@
+name: CodeMind AI CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python 3 & JDK 21 & GCC
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npm run db:generate
+
+      - name: Typecheck all workspaces
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Security Tests
+        run: npm run test:unit && npm run test:security
+
+      - name: Build all packages & frontend
+        run: npm run build
+
+  docker-build:
+    needs: quality-and-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Sandbox Docker Image
+        run: docker build -f docker/execution/Dockerfile -t codemind-sandbox:ci .
+
+      - name: Build Backend Docker Image
+        run: docker build -f docker/backend/Dockerfile -t codemind-backend:ci .
+
+      - name: Build Frontend Docker Image
+        run: docker build -f docker/frontend/Dockerfile -t codemind-frontend:ci .

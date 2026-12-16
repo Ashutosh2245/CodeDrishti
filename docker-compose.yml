@@ -1,0 +1,95 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: codemind
+      POSTGRES_PASSWORD: codemind_dev_password
+      POSTGRES_DB: codemind
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U codemind -d codemind']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  sandbox-image:
+    build:
+      context: .
+      dockerfile: docker/execution/Dockerfile
+    image: codemind-sandbox:latest
+    command: ['true']
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://codemind:codemind_dev_password@postgres:5432/codemind?schema=public
+      REDIS_URL: redis://redis:6379
+      USE_EXECUTION_QUEUE: 'true'
+      EXECUTION_MODE: docker
+      FRONTEND_URL: http://localhost:5173
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-change-me-in-production-64-chars-access}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-in-production-64-chars-refresh}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - '4000:4000'
+
+  execution-worker:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+      sandbox-image:
+        condition: service_completed_successfully
+    command: ['node', 'execution-service/dist/worker.js']
+    environment:
+      NODE_ENV: production
+      REDIS_URL: redis://redis:6379
+      EXECUTION_MODE: docker
+      EXECUTION_DOCKER_IMAGE: codemind-sandbox:latest
+      EXECUTION_CONCURRENCY: 4
+    # Dedicated worker host mounts Docker socket ONLY on isolated worker node, never on API or user containers
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '5173:80'
+
+volumes:
+  pgdata:

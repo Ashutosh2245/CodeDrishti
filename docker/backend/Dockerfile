@@ -1,0 +1,33 @@
+FROM node:22-slim AS base
+
+WORKDIR /app
+COPY package.json package-lock.json* ./
+COPY shared/package.json ./shared/
+COPY database/package.json ./database/
+COPY code-engine/package.json ./code-engine/
+COPY ai-engine/package.json ./ai-engine/
+COPY execution-service/package.json ./execution-service/
+COPY backend/package.json ./backend/
+COPY frontend/package.json ./frontend/
+
+RUN npm install --omit=dev --no-audit --no-fund
+
+COPY tsconfig.base.json ./
+COPY shared ./shared
+COPY database ./database
+COPY code-engine ./code-engine
+COPY ai-engine ./ai-engine
+COPY execution-service ./execution-service
+COPY backend ./backend
+
+RUN npm run generate --workspace=@codemind/database \
+  && npm run build --workspace=@codemind/shared \
+  && npm run build --workspace=@codemind/database \
+  && npm run build --workspace=@codemind/code-engine \
+  && npm run build --workspace=@codemind/ai-engine \
+  && npm run build --workspace=@codemind/execution-service \
+  && npm run build --workspace=@codemind/backend
+
+EXPOSE 4000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD node -e "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "backend/dist/server.js"]

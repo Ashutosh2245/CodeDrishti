@@ -1,0 +1,42 @@
+{
+  "name": "codemind-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodeMind AI — The Intelligent AI Coding Tutor, Analyzer & Optimizer",
+  "workspaces": [
+    "shared",
+    "database",
+    "code-engine",
+    "ai-engine",
+    "execution-service",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@codemind/backend",
+    "dev:frontend": "npm run dev --workspace=@codemind/frontend",
+    "dev:worker": "npm run dev --workspace=@codemind/execution-service",
+    "build": "npm run build --workspace=@codemind/shared && npm run build --workspace=@codemind/database && npm run build --workspace=@codemind/code-engine && npm run build --workspace=@codemind/ai-engine && npm run build --workspace=@codemind/execution-service && npm run build --workspace=@codemind/backend && npm run build --workspace=@codemind/frontend",
+    "typecheck": "npm run typecheck --workspace=@codemind/shared && npm run typecheck --workspace=@codemind/code-engine && npm run typecheck --workspace=@codemind/ai-engine && npm run typecheck --workspace=@codemind/execution-service && npm run typecheck --workspace=@codemind/backend && npm run typecheck --workspace=@codemind/frontend",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:security": "vitest run tests/security",
+    "db:generate": "npm run generate --workspace=@codemind/database",
+    "db:migrate": "npm run migrate --workspace=@codemind/database"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
