@@ -39,10 +39,14 @@ function getSourceFilename(language: SupportedLanguage): string {
 }
 
 export function resolveLocalBinary(bin: string): string {
-  if (process.platform === 'win32' && (bin === 'java' || bin === 'javac')) {
-    const jdk21 = 'C:\\Program Files\\Java\\jdk-21.0.12.1\\bin';
-    return path.join(jdk21, `${bin}.exe`);
+  if (process.platform === 'win32') {
+    if (bin === 'java' || bin === 'javac') {
+      const jdk21 = 'C:\\Program Files\\Java\\jdk-21.0.12.1\\bin';
+      return path.join(jdk21, `${bin}.exe`);
+    }
+    return bin;
   }
+  if (bin === 'python') return 'python3';
   return bin;
 }
 
@@ -277,7 +281,7 @@ async function runLocallyRestricted(
     };
   }
 
-  const command = language === 'python' ? 'python' : 'node';
+  const command = resolveLocalBinary(language === 'python' ? 'python' : 'node');
   const filename = getSourceFilename(language);
   const run = await runSpawnedCommand({
     command,

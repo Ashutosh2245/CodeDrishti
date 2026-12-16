@@ -455,13 +455,29 @@ codeRouter.post(
     let executionTrace: ExecutionTrace | undefined;
 
     if (body.includeDryRun) {
-      executionTrace = (await enqueueExecutionJob({
-        kind: 'dry-run',
-        language: body.language,
-        code: body.code,
-        stdin: body.stdin,
-      })) as ExecutionTrace;
-      executionResult = executionTrace.executionResult;
+      try {
+        executionTrace = (await enqueueExecutionJob({
+          kind: 'dry-run',
+          language: body.language,
+          code: body.code,
+          stdin: body.stdin,
+        })) as ExecutionTrace;
+        executionResult = executionTrace.executionResult;
+      } catch (err) {
+        executionResult = {
+          success: false,
+          status: 'INTERNAL_ERROR',
+          stdout: '',
+          stderr: err instanceof Error ? err.message : 'Dry run tracer failed',
+          compileOutput: '',
+          exitCode: null,
+          durationMs: 0,
+          memoryKb: 0,
+          timedOut: false,
+          truncated: false,
+          sandboxMode: 'local-restricted',
+        };
+      }
     } else if (body.includeExecution) {
       executionResult = (await enqueueExecutionJob({
         kind: 'execute',

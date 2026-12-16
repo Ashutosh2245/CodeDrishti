@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { ZodError } from 'zod';
-import { AIProviderNotConfiguredError } from '@codedrishti/ai-engine';
+import { AIProviderNotConfiguredError, AIProviderRequestError } from '@codedrishti/ai-engine';
 
 export class AppError extends Error {
   constructor(
@@ -62,6 +62,10 @@ export function globalErrorHandler(
 
   if (err instanceof AIProviderNotConfiguredError) {
     return sendError(res, 503, err.code, err.message);
+  }
+
+  if (err instanceof AIProviderRequestError) {
+    return sendError(res, 502, err.code, err.message);
   }
 
   const message =

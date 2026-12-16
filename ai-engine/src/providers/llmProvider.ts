@@ -10,6 +10,28 @@ export class AIProviderNotConfiguredError extends Error {
   }
 }
 
+export class AIProviderRequestError extends Error {
+  public readonly code = 'AI_PROVIDER_ERROR';
+  public readonly upstreamStatus?: number;
+  constructor(message: string, upstreamStatus?: number) {
+    super(message);
+    this.name = 'AIProviderRequestError';
+    this.upstreamStatus = upstreamStatus;
+  }
+}
+
+function sanitizeProviderError(err: unknown, providerName: string): AIProviderRequestError {
+  if (err instanceof AIProviderRequestError) return err;
+  const anyErr = err as { status?: number; code?: string; message?: string };
+  const rawMsg = anyErr?.message || String(err);
+  const redacted = rawMsg.replace(/sk-[A-Za-z0-9_-]{6,}/g, 'sk-***').replace(/AIza[A-Za-z0-9_-]{6,}/g, 'AIza***');
+  const status = typeof anyErr?.status === 'number' ? anyErr.status : undefined;
+  return new AIProviderRequestError(
+    `${providerName} request failed${status ? ` (${status})` : ''}: ${redacted}`,
+    status
+  );
+}
+
 export interface LLMCompletionResult<T = string> {
   data: T;
   tokensUsed: number;
@@ -65,27 +87,31 @@ export class GeminiLLMProvider implements LLMProvider {
     userPrompt: string;
     temperature?: number;
   }): Promise<LLMCompletionResult<T>> {
-    const model = this.client.getGenerativeModel({
-      model: this.modelName,
-      systemInstruction: params.systemPrompt,
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: params.temperature ?? 0.2,
-      },
-    });
+    try {
+      const model = this.client.getGenerativeModel({
+        model: this.modelName,
+        systemInstruction: params.systemPrompt,
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: params.temperature ?? 0.2,
+        },
+      });
 
-    const result = await model.generateContent(params.userPrompt);
-    const text = result.response.text();
-    const tokensUsed = result.response.usageMetadata?.totalTokenCount ?? 0;
-    const parsedJson = JSON.parse(extractJsonBlock(text));
-    const validated = params.schema.parse(parsedJson);
+      const result = await model.generateContent(params.userPrompt);
+      const text = result.response.text();
+      const tokensUsed = result.response.usageMetadata?.totalTokenCount ?? 0;
+      const parsedJson = JSON.parse(extractJsonBlock(text));
+      const validated = params.schema.parse(parsedJson);
 
-    return {
-      data: validated,
-      tokensUsed,
-      provider: this.providerName,
-      model: this.modelName,
-    };
+      return {
+        data: validated,
+        tokensUsed,
+        provider: this.providerName,
+        model: this.modelName,
+      };
+    } catch (err) {
+      throw sanitizeProviderError(err, 'Gemini');
+    }
   }
 
   async streamChat(params: {
@@ -93,30 +119,34 @@ export class GeminiLLMProvider implements LLMProvider {
     history: ChatTurn[];
     onChunk: (delta: string) => void;
   }): Promise<{ fullText: string; tokensUsed: number }> {
-    const model = this.client.getGenerativeModel({
-      model: this.modelName,
-      systemInstruction: params.systemPrompt,
-    });
+    try {
+      const model = this.client.getGenerativeModel({
+        model: this.modelName,
+        systemInstruction: params.systemPrompt,
+      });
 
-    const contents = params.history
-      .filter((m) => m.role !== 'system')
-      .map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content }],
-      }));
+      const contents = params.history
+        .filter((m) => m.role !== 'system')
+        .map((m) => ({
+          role: m.role === 'assistant' ? 'model' : 'user',
+          parts: [{ text: m.content }],
+        }));
 
-    const streamRes = await model.generateContentStream({ contents });
-    let fullText = '';
-    for await (const chunk of streamRes.stream) {
-      const delta = chunk.text();
-      if (delta) {
-        fullText += delta;
-        params.onChunk(delta);
+      const streamRes = await model.generateContentStream({ contents });
+      let fullText = '';
+      for await (const chunk of streamRes.stream) {
+        const delta = chunk.text();
+        if (delta) {
+          fullText += delta;
+          params.onChunk(delta);
+        }
       }
+      const finalResp = await streamRes.response;
+      const tokensUsed = finalResp.usageMetadata?.totalTokenCount ?? Math.ceil(fullText.length / 4);
+      return { fullText, tokensUsed };
+    } catch (err) {
+      throw sanitizeProviderError(err, 'Gemini');
     }
-    const finalResp = await streamRes.response;
-    const tokensUsed = finalResp.usageMetadata?.totalTokenCount ?? Math.ceil(fullText.length / 4);
-    return { fullText, tokensUsed };
   }
 }
 
@@ -140,26 +170,30 @@ export class OpenAICompatibleProvider implements LLMProvider {
     userPrompt: string;
     temperature?: number;
   }): Promise<LLMCompletionResult<T>> {
-    const completion = await this.client.chat.completions.create({
-      model: this.modelName,
-      temperature: params.temperature ?? 0.2,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: `${params.systemPrompt}\nAlways reply with valid JSON.` },
-        { role: 'user', content: params.userPrompt },
-      ],
-    });
+    try {
+      const completion = await this.client.chat.completions.create({
+        model: this.modelName,
+        temperature: params.temperature ?? 0.2,
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: `${params.systemPrompt}\nAlways reply with valid JSON.` },
+          { role: 'user', content: params.userPrompt },
+        ],
+      });
 
-    const raw = completion.choices[0]?.message?.content ?? '{}';
-    const parsedJson = JSON.parse(extractJsonBlock(raw));
-    const validated = params.schema.parse(parsedJson);
+      const raw = completion.choices[0]?.message?.content ?? '{}';
+      const parsedJson = JSON.parse(extractJsonBlock(raw));
+      const validated = params.schema.parse(parsedJson);
 
-    return {
-      data: validated,
-      tokensUsed: completion.usage?.total_tokens ?? 0,
-      provider: this.providerName,
-      model: this.modelName,
-    };
+      return {
+        data: validated,
+        tokensUsed: completion.usage?.total_tokens ?? 0,
+        provider: this.providerName,
+        model: this.modelName,
+      };
+    } catch (err) {
+      throw sanitizeProviderError(err, 'OpenAI');
+    }
   }
 
   async streamChat(params: {
@@ -167,33 +201,37 @@ export class OpenAICompatibleProvider implements LLMProvider {
     history: ChatTurn[];
     onChunk: (delta: string) => void;
   }): Promise<{ fullText: string; tokensUsed: number }> {
-    const stream = await this.client.chat.completions.create({
-      model: this.modelName,
-      stream: true,
-      stream_options: { include_usage: true },
-      messages: [
-        { role: 'system', content: params.systemPrompt },
-        ...params.history.filter((h) => h.role !== 'system'),
-      ],
-    });
+    try {
+      const stream = await this.client.chat.completions.create({
+        model: this.modelName,
+        stream: true,
+        stream_options: { include_usage: true },
+        messages: [
+          { role: 'system', content: params.systemPrompt },
+          ...params.history.filter((h) => h.role !== 'system'),
+        ],
+      });
 
-    let fullText = '';
-    let tokensUsed = 0;
-    for await (const chunk of stream) {
-      const delta = chunk.choices[0]?.delta?.content ?? '';
-      if (delta) {
-        fullText += delta;
-        params.onChunk(delta);
+      let fullText = '';
+      let tokensUsed = 0;
+      for await (const chunk of stream) {
+        const delta = chunk.choices[0]?.delta?.content ?? '';
+        if (delta) {
+          fullText += delta;
+          params.onChunk(delta);
+        }
+        if (chunk.usage?.total_tokens) {
+          tokensUsed = chunk.usage.total_tokens;
+        }
       }
-      if (chunk.usage?.total_tokens) {
-        tokensUsed = chunk.usage.total_tokens;
-      }
+
+      return {
+        fullText,
+        tokensUsed: tokensUsed || Math.ceil(fullText.length / 4),
+      };
+    } catch (err) {
+      throw sanitizeProviderError(err, 'OpenAI');
     }
-
-    return {
-      fullText,
-      tokensUsed: tokensUsed || Math.ceil(fullText.length / 4),
-    };
   }
 }
 

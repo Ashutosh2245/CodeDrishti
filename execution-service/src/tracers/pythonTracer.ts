@@ -8,7 +8,7 @@ import type {
   TraceStep,
   VariableDelta,
 } from '@codedrishti/shared';
-import { getSandboxConfig } from '../sandbox/executionRunner.js';
+import { getSandboxConfig, resolveLocalBinary } from '../sandbox/executionRunner.js';
 import { runSpawnedCommand } from '../sandbox/processRunner.js';
 
 const PYTHON_TRACER_SCRIPT = `
@@ -186,7 +186,7 @@ export async function tracePythonExecution(
     await fs.writeFile(userFile, code, 'utf8');
     await fs.writeFile(tracerFile, PYTHON_TRACER_SCRIPT, 'utf8');
 
-    const command = config.mode === 'docker' ? 'docker' : 'python';
+    const command = config.mode === 'docker' ? 'docker' : resolveLocalBinary('python');
     const args =
       config.mode === 'docker'
         ? [
