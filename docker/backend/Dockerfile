@@ -23,7 +23,7 @@ COPY execution-service/package.json ./execution-service/
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
 
-RUN npm install --omit=dev --no-audit --no-fund
+RUN npm install --no-audit --no-fund
 
 COPY tsconfig.base.json ./
 COPY shared ./shared
@@ -43,4 +43,4 @@ RUN npm run generate --workspace=@codedrishti/database \
 
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD node -e "fetch('http://localhost:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node", "backend/dist/server.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy --schema=database/prisma/schema.prisma && node backend/dist/server.js"]
