@@ -96,7 +96,7 @@ export function createApp() {
 
   // Serve built React SPA when deployed as a single Render Web Service
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const frontendDist = path.resolve(__dirname, '../../../frontend/dist');
+  const frontendDist = path.resolve(__dirname, '../../frontend/dist');
   const indexHtml = path.join(frontendDist, 'index.html');
   if (
     env.nodeEnv === 'production' &&
