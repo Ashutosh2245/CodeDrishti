@@ -1,11 +1,6 @@
 FROM eclipse-temurin:21-jdk-jammy AS base
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV NODE_ENV=production
-ENV PORT=4000
-ENV EXECUTION_MODE=local-restricted
-ENV COOKIE_SECURE=true
-ENV COOKIE_SAME_SITE=lax
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx \
@@ -20,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY package.json package-lock.json* ./
+COPY package.json ./
 COPY shared/package.json ./shared/
 COPY database/package.json ./database/
 COPY code-engine/package.json ./code-engine/
@@ -29,7 +24,8 @@ COPY execution-service/package.json ./execution-service/
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
 
-RUN npm install --no-audit --no-fund
+# Install with devDependencies included so TypeScript, Vite, and Prisma CLI are available
+RUN npm install --include=dev --no-audit --no-fund
 
 COPY tsconfig.base.json ./
 COPY shared ./shared
@@ -52,6 +48,12 @@ RUN npm run generate --workspace=@codedrishti/database \
 COPY docker/huggingface/nginx.conf /etc/nginx/sites-available/default
 COPY docker/huggingface/start.sh /app/start.sh
 RUN sed -i 's/\r$//' /app/start.sh && chmod +x /app/start.sh
+
+ENV NODE_ENV=production
+ENV PORT=4000
+ENV EXECUTION_MODE=local-restricted
+ENV COOKIE_SECURE=true
+ENV COOKIE_SAME_SITE=lax
 
 # Hugging Face Spaces listens on port 7860
 EXPOSE 7860

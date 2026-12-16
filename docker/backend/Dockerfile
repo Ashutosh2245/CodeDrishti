@@ -1,7 +1,6 @@
 FROM eclipse-temurin:21-jdk-jammy AS base
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV NODE_ENV=production
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
@@ -15,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY package.json package-lock.json* ./
+COPY package.json ./
 COPY shared/package.json ./shared/
 COPY database/package.json ./database/
 COPY code-engine/package.json ./code-engine/
@@ -24,7 +23,8 @@ COPY execution-service/package.json ./execution-service/
 COPY backend/package.json ./backend/
 COPY frontend/package.json ./frontend/
 
-RUN npm install --no-audit --no-fund
+# Install with devDependencies included so TypeScript, Vite, and Prisma CLI are available
+RUN npm install --include=dev --no-audit --no-fund
 
 COPY tsconfig.base.json ./
 COPY shared ./shared
@@ -43,6 +43,8 @@ RUN npm run generate --workspace=@codedrishti/database \
   && npm run build --workspace=@codedrishti/execution-service \
   && npm run build --workspace=@codedrishti/backend \
   && VITE_API_URL=/api npm run build --workspace=@codedrishti/frontend
+
+ENV NODE_ENV=production
 
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD node -e "fetch('http://localhost:' + (process.env.PORT || 4000) + '/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
